@@ -1,0 +1,34 @@
+{
+  "study": "Final Broke Street Bets, version 5 (corrected hub alignment, 79 hubs)",
+  "start": "2014-01-01",
+  "train_end": "2021-12-31",
+  "validation_end": "2023-12-31",
+  "test_end": "2026-10-23",
+  "frequencies": {
+    "daily":   {"minimum_block": 252, "lags": 5, "min_training_innovations": 100, "periods_per_year": 252},
+    "weekly":  {"minimum_block": 52,  "lags": 2, "min_training_innovations": 60,  "periods_per_year": 52},
+    "monthly": {"minimum_block": 36,  "lags": 2, "min_training_innovations": 24,  "periods_per_year": 12}
+  },
+  "screen": {
+    "fit_universe_rule": "Engle-Granger p < 0.10 (most relaxed tier); every stricter tier is a nested subset",
+    "eg_p_tiers": [0.01, 0.05, 0.10],
+    "bh_q_tiers": [0.05, 0.10, 0.20],
+    "granger_p_tiers": [0.01, 0.05, 0.10, 1.0],
+    "fit_universe_p": 0.10
+  },
+  "vecm": {
+    "priors": "beta~N(1,0.5), mu~N(0,1), alpha~N(0,0.1), gamma~N(0,0.2), sigma~HalfNormal(0.1); hub standardised with training mean and SD",
+    "draws": 2000, "chains": 2,
+    "ladder": [[2000, 0.97], [3000, 0.99], [4000, 0.995]],
+    "pass_rule": "max R-hat <= 1.01, min bulk and tail ESS >= 400, min BFMI >= 0.3, zero divergences"
+  },
+  "msgarch": {
+    "model": "two-state zero-mean Gaussian Gray-collapsed MS-GARCH(1,1)",
+    "starts": [[-3,-0.5,-2,-1,1,2,2,2],[-2,-1,-1,-2,2,1,3,3]],
+    "optimizer": "L-BFGS-B", "maxiter": 300,
+    "alpha_upper": 0.35, "persistence_upper": 0.995, "transition_diagonal_range": [0.6, 0.999],
+    "state_checks": "optimizer converged; training high-state share in [0.03, 0.97]; variance ordering ratio >= 1.05; training innovation ADF p < 0.05",
+    "gap_policy": "reset the filter after any missing panel row; never bridge a missing lag",
+    "holdout_restart": "2022-01-01"
+  }
+}

@@ -1,0 +1,14 @@
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+statsmodels>=0.14
+numba>=0.60
+scikit-learn>=1.5
+matplotlib>=3.9
+pyarrow>=15
+requests>=2.31
+# optional: data download (needs LSEG Workspace)
+# lseg-data
+# optional: hub screen on the cluster (hub_screen/)
+# pymc
+# arviz
